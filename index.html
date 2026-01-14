@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Attack Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Heart Attack Prediction</h2>
+
+    <!-- Replace action URL with your API endpoint -->
+    <form action="http://localhost:5000/predict" method="post">
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Gender (0 = Female, 1 = Male)</label>
+        <input type="number" name="gender" min="0" max="1" required>
+
+        <label>Impulse</label>
+        <input type="number" step="any" name="impluse" required>
+
+        <label>Pressure High</label>
+        <input type="number" step="any" name="pressurehight" required>
+
+        <label>Pressure Low</label>
+        <input type="number" step="any" name="pressurelow" required>
+
+        <label>Glucose</label>
+        <input type="number" step="any" name="glucose" required>
+
+        <label>KCM</label>
+        <input type="number" step="any" name="kcm" required>
+
+        <label>Troponin</label>
+        <input type="number" step="any" name="troponin" required>
+
+        <button type="submit">Predict</button>
+    </form>
+</div>
+
+</body>
+</html>
